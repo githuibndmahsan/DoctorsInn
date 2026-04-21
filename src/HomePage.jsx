@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import Navbar from '../components/Navbar.jsx'
-import Hero from '../components/Hero.jsx'
+import Navbar from './Navbar.jsx'
+import Hero from './Hero.jsx'
 
 const SPECIALTIES = [
   { name: 'General Physician', color: 'var(--primary-light)', stroke: 'var(--primary)', path: 'M22 12h-4l-3 9L9 3l-3 9H2' },

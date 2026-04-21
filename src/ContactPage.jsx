@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import Navbar from '../components/Navbar.jsx'
+import Navbar from './Navbar.jsx'
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { doctors } from '../data.js'
+import { doctors } from './data.js'
 
 export default function AdminPage() {
   const [query, setQuery] = useState('')

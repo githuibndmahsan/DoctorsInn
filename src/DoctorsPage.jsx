@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import Navbar from '../components/Navbar.jsx'
-import { searchDoctors } from '../data.js'
+import Navbar from './Navbar.jsx'
+import { searchDoctors } from './data.js'
 
 export default function DoctorsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
