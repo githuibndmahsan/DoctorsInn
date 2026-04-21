@@ -2,29 +2,19 @@
   "name": "doctorsin",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@prisma/client": "^6.4.1",
-    "dotenv": "^17.4.2",
-    "next": "16.2.4",
-    "prisma": "^6.4.1",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.4",
-    "typescript": "^5"
-  },
-  "prisma": {
-    "seed": "node prisma/seed.js"
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.3.3"
   }
 }
