@@ -16,13 +16,13 @@ export default function ContactPage() {
   return (
     <main>
       <Navbar />
-      <div className="container" style={{ paddingTop: '120px', paddingBottom: '80px', maxWidth: '800px' }}>
-        <h1 style={{ fontSize: '2.5rem', marginBottom: '1rem', textAlign: 'center' }}>Contact Us</h1>
+      <div className="container page-shell contact-shell" style={{ maxWidth: '800px' }}>
+        <h1 className="contact-title" style={{ fontSize: '2.5rem', marginBottom: '1rem', textAlign: 'center' }}>Contact Us</h1>
         <p style={{ textAlign: 'center', marginBottom: '3rem', color: 'var(--muted)' }}>
           Have a question or need assistance? Fill out the form below and our team will get back to you shortly.
         </p>
 
-        <div className="glass" style={{ padding: '3rem', borderRadius: '1rem', backgroundColor: 'var(--surface)' }}>
+        <div className="glass contact-form-card" style={{ padding: '3rem', borderRadius: '1rem', backgroundColor: 'var(--surface)' }}>
           {submitted && (
             <div style={{ backgroundColor: 'var(--success)', color: 'white', padding: '1rem', borderRadius: '0.5rem', marginBottom: '2rem', textAlign: 'center' }}>
               Your message has been sent successfully! We'll be in touch soon.

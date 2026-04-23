@@ -71,17 +71,16 @@ export default function Hero() {
 
         {/* Content */}
         <div>
-          <h1 className="hero-title">Your Health, Our Priority.<br />Find the Best Doctors.</h1>
-          <p className="hero-subtitle">Book appointments with top-rated doctors, consult online, and get medications delivered to your doorstep.</p>
+          <h1 className="hero-title" style={{ color: 'var(--secondary)' }}>Welcome to<br />DoctorsInn</h1>
+          <p className="hero-subtitle">Providing free of cost, state-of-the-art healthcare facilities to the people of South Punjab.</p>
 
           <div className="search-box">
-            <input type="text" placeholder="Search doctors, hospitals..." className="search-input" value={query} onChange={e => setQuery(e.target.value)} onKeyDown={handleKey} />
-            <input type="text" placeholder="Location" className="search-input" value={location} onChange={e => setLocation(e.target.value)} onKeyDown={handleKey} style={{ borderLeft: '1px solid var(--border)', flex: '0.5' }} />
+            <input type="text" placeholder="Search departments, doctors..." className="search-input" value={query} onChange={e => setQuery(e.target.value)} onKeyDown={handleKey} />
             <button className="btn btn-primary" style={{ minWidth: '120px' }} onClick={handleSearch}>Search</button>
           </div>
 
           <div className="flex gap-6">
-            {['Verified Doctors', '1M+ Patients', '24/7 Support'].map(label => (
+            {['Free of Cost Treatment', 'State-of-the-art Facility', '24/7 Emergency'].map(label => (
               <div key={label} className="flex items-center gap-2">
                 <span style={{ color: 'var(--primary)', fontWeight: 'bold' }}>✓</span>
                 <span style={{ fontSize: '0.875rem' }}>{label}</span>

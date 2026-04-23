@@ -2,29 +2,29 @@ import { Link } from 'react-router-dom'
 
 export default function Footer() {
   return (
-    <footer style={{
+    <footer className="site-footer" style={{
       backgroundColor: 'var(--surface)',
       borderTop: '1px solid var(--border)',
       padding: '4rem 0 2rem',
       marginTop: '4rem',
     }}>
       <div className="container">
-        <div className="grid grid-4" style={{ marginBottom: '3rem' }}>
+        <div className="grid grid-4 footer-grid" style={{ marginBottom: '3rem' }}>
           {/* Brand */}
           <div>
-            <div style={{ fontSize: '1.5rem', fontWeight: '800', color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+            <div className="footer-brand" style={{ fontSize: '1.5rem', fontWeight: '800', color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
               <div style={{ width: '32px', height: '32px', backgroundColor: 'var(--primary)', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white' }}>+</div>
-              DoctorsIn
+              DoctorsInn
             </div>
             <p style={{ color: 'var(--muted)', fontSize: '0.875rem', lineHeight: '1.6' }}>
-              Your complete healthcare marketplace. Book appointments with top doctors, consult online, and manage your health seamlessly.
+              State-of-the-art healthcare facility providing exceptional medical services in Muzaffargarh.
             </p>
           </div>
 
           {/* For Patients */}
           <div>
             <h4 style={{ fontSize: '1.125rem', marginBottom: '1.5rem' }}>For Patients</h4>
-            <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <ul className="footer-links" style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <li><Link to="/doctors" style={{ color: 'var(--muted)', fontSize: '0.875rem' }}>Search for Doctors</Link></li>
               <li><a href="#" style={{ color: 'var(--muted)', fontSize: '0.875rem' }}>Search for Hospitals</a></li>
               <li><a href="#" style={{ color: 'var(--muted)', fontSize: '0.875rem' }}>Book Lab Tests</a></li>
@@ -35,7 +35,7 @@ export default function Footer() {
           {/* For Doctors */}
           <div>
             <h4 style={{ fontSize: '1.125rem', marginBottom: '1.5rem' }}>For Doctors</h4>
-            <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <ul className="footer-links" style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <li><a href="#" style={{ color: 'var(--muted)', fontSize: '0.875rem' }}>Join as a Doctor</a></li>
               <li><Link to="/admin" style={{ color: 'var(--muted)', fontSize: '0.875rem' }}>Doctor Login</Link></li>
               <li><a href="#" style={{ color: 'var(--muted)', fontSize: '0.875rem' }}>Clinic Software</a></li>
@@ -71,8 +71,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div style={{ borderTop: '1px solid var(--border)', paddingTop: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--muted)', fontSize: '0.875rem' }}>
-          <p>© {new Date().getFullYear()} DoctorsIn. All rights reserved.</p>
+        <div className="footer-bottom" style={{ borderTop: '1px solid var(--border)', paddingTop: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--muted)', fontSize: '0.875rem' }}>
+          <p>© {new Date().getFullYear()} DoctorsInn. All rights reserved.</p>
           <div className="flex gap-6">
             <a href="#" style={{ color: 'inherit' }}>Privacy Policy</a>
             <a href="#" style={{ color: 'inherit' }}>Terms of Service</a>

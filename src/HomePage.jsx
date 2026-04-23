@@ -14,16 +14,16 @@ const SPECIALTIES = [
 ]
 
 const HOW_IT_WORKS = [
-  { title: 'Search & Discover', desc: 'Find doctors by specialty, location, or hospital.', icon: '🔍', color: 'var(--primary-light)', step: '01' },
-  { title: 'Book Appointment',  desc: 'Choose a time slot that works for you and book instantly.', icon: '📅', color: 'var(--secondary-light)', step: '02' },
-  { title: 'Get Care',          desc: 'Consult online or visit the clinic for your checkup.', icon: '👨‍⚕️', color: 'var(--accent-light)', step: '03' },
+  { title: 'Visit Emergency', desc: 'Our emergency department is open 24/7 for urgent care.', icon: '🚑', color: 'var(--primary-light)', step: '01' },
+  { title: 'Consultation',  desc: 'Get checked by our expert consultants in OPD.', icon: '👨‍⚕️', color: 'var(--secondary-light)', step: '02' },
+  { title: 'Treatment',          desc: 'Receive state-of-the-art free of cost treatment.', icon: '🏥', color: 'var(--accent-light)', step: '03' },
 ]
 
 const STATS = [
-  { value: '30K+', label: 'Verified Doctors' },
-  { value: '1M+',  label: 'Patients Served' },
-  { value: '500+', label: 'Trust Hospitals' },
-  { value: '4.8/5', label: 'Rating on Store' },
+  { value: '400+', label: 'Beds Capacity' },
+  { value: '2M+',  label: 'Patients Treated' },
+  { value: '100%', label: 'Free Treatment' },
+  { value: '24/7', label: 'Emergency Services' },
 ]
 
 function SpecIcon({ spec }) {
@@ -46,10 +46,10 @@ export default function HomePage() {
 
       {/* Specialties */}
       <section className="container">
-        <div className="flex justify-between items-center" style={{ marginBottom: '2rem' }}>
+        <div className="flex justify-between items-center section-heading-row" style={{ marginBottom: '2rem' }}>
           <div>
-            <h2 style={{ fontSize: '2rem' }}>Top Specialties</h2>
-            <p>Consult with experts across various medical fields</p>
+            <h2 style={{ fontSize: '2rem', color: 'var(--secondary)' }}>Clinical Departments</h2>
+            <p>Comprehensive care across various medical specialties</p>
           </div>
           <Link to="/doctors" className="btn btn-outline">View All</Link>
         </div>
@@ -57,8 +57,8 @@ export default function HomePage() {
         <div className="grid grid-4">
           {SPECIALTIES.map(spec => (
             <Link key={spec.name} to={`/doctors?query=${encodeURIComponent(spec.name)}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-              <div className="glass" style={{ padding: '2rem', borderRadius: 'var(--radius)', textAlign: 'center', transition: 'all 0.3s ease', cursor: 'pointer', borderBottom: `4px solid ${spec.color}`, height: '100%' }}>
-                <div style={{ marginBottom: '1.5rem', backgroundColor: spec.color, width: '80px', height: '80px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', margin: '0 auto 1.5rem' }}>
+              <div className="glass specialty-card" style={{ padding: '2rem', borderRadius: 'var(--radius)', textAlign: 'center', transition: 'all 0.3s ease', cursor: 'pointer', height: '100%' }}>
+                <div className="specialty-icon-wrap" style={{ marginBottom: '1.5rem', backgroundColor: spec.color, width: '80px', height: '80px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', margin: '0 auto 1.5rem' }}>
                   <SpecIcon spec={spec} />
                 </div>
                 <h3 style={{ fontSize: '1.125rem' }}>{spec.name}</h3>
@@ -73,15 +73,15 @@ export default function HomePage() {
       <section className="container">
         <div className="grid grid-2">
           {[
-            { tag: 'HOSPITALS', tagColor: 'var(--secondary)', tagBg: 'var(--secondary-light)', title: 'Find Top Hospitals', desc: 'Access world-class facilities and specialized care at our partner hospitals across the country.', btnColor: 'var(--secondary)' },
-            { tag: 'LAB TESTS', tagColor: 'var(--accent)', tagBg: 'var(--accent-light)', title: 'Book Lab Tests at Home', desc: 'Get blood tests, MRI, and CT scans done from verified labs with home sample collection.', btnColor: 'var(--accent)' },
+            { tag: 'FACILITIES', tagColor: 'var(--secondary)', tagBg: 'var(--secondary-light)', title: 'State-of-the-art Facilities', desc: 'Equipped with modern technology to provide the best healthcare services to the patients.', btnColor: 'var(--secondary)' },
+            { tag: 'DIAGNOSTICS', tagColor: 'var(--accent)', tagBg: 'var(--accent-light)', title: 'Advanced Diagnostics', desc: 'Offering comprehensive lab tests, X-rays, Ultrasound, CT Scan, and MRI services completely free.', btnColor: 'var(--accent)' },
           ].map(card => (
-            <div key={card.tag} className="glass" style={{ padding: '3rem', borderRadius: 'var(--radius)', backgroundColor: 'var(--surface)' }}>
-              <span style={{ backgroundColor: card.tagBg, color: card.tagColor, padding: '0.25rem 0.75rem', borderRadius: '1rem', fontSize: '0.75rem', fontWeight: 'bold' }}>{card.tag}</span>
-              <h2 style={{ fontSize: '1.75rem', marginTop: '1rem' }}>{card.title}</h2>
+            <div key={card.tag} className="glass feature-card" style={{ padding: '3rem', borderRadius: 'var(--radius)', backgroundColor: 'var(--surface)' }}>
+              <span className="feature-tag" style={{ padding: '0.25rem 0.75rem', borderRadius: '1rem', fontSize: '0.75rem', fontWeight: 'bold', backgroundColor: 'var(--primary)', color: 'white', border: 'none' }}>{card.tag}</span>
+              <h2 style={{ fontSize: '1.75rem', marginTop: '1rem', color: 'var(--secondary)' }}>{card.title}</h2>
               <p style={{ margin: '1rem 0 2rem' }}>{card.desc}</p>
-              <button className="btn btn-outline" style={{ color: card.btnColor, borderColor: card.btnColor }}>
-                {card.tag === 'HOSPITALS' ? 'Search Hospitals' : 'Book Lab Test'}
+              <button className="btn btn-outline" style={{ borderColor: 'var(--primary)', color: 'var(--primary)' }}>
+                Learn More
               </button>
             </div>
           ))}
@@ -89,17 +89,17 @@ export default function HomePage() {
       </section>
 
       {/* Online Consultation promo */}
-      <section style={{ backgroundColor: 'var(--surface-low)', overflow: 'hidden' }}>
+      <section className="consult-section" style={{ backgroundColor: 'var(--primary)', color: 'white', overflow: 'hidden' }}>
         <div className="container grid grid-2 items-center">
           <div>
-            <h2 style={{ fontSize: '2.5rem' }}>Consult with a Doctor Online</h2>
-            <p style={{ marginBottom: '2rem' }}>Skip the waiting room. Talk to a verified specialist from the comfort of your home. Available 24/7 via Video or Audio call.</p>
+            <h2 style={{ fontSize: '2.5rem', color: 'white' }}>Donate to Save Lives</h2>
+            <p style={{ marginBottom: '2rem', color: 'rgba(255,255,255,0.9)' }}>Your contribution helps us provide free, quality healthcare to millions of deserving patients in South Punjab.</p>
             <div className="flex gap-4">
-              <button className="btn btn-primary">Start Consultation</button>
-              <button className="btn btn-outline">How it Works</button>
+              <button className="btn" style={{ backgroundColor: 'white', color: 'var(--primary)' }}>Donate Now</button>
+              <button className="btn btn-outline" style={{ borderColor: 'white', color: 'white' }}>Learn More</button>
             </div>
           </div>
-          <div style={{ position: 'relative', height: '400px' }}>
+          <div className="consult-visual" style={{ position: 'relative', height: '400px' }}>
             <div style={{ position: 'absolute', right: '-50px', top: '50px', width: '500px', height: '500px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.1)' }} />
             <div className="glass" style={{ position: 'absolute', top: '20px', right: '50px', width: '280px', height: '350px', borderRadius: '2rem', padding: '1rem' }}>
               <div style={{ height: '40px', backgroundColor: 'var(--border)', borderRadius: '1rem', marginBottom: '1rem', opacity: 0.2 }} />
@@ -124,10 +124,10 @@ export default function HomePage() {
         </div>
         <div className="grid grid-3">
           {HOW_IT_WORKS.map(item => (
-            <div key={item.step} style={{ textAlign: 'center', padding: '1rem' }}>
-              <div style={{ fontSize: '3rem', backgroundColor: item.color, width: '100px', height: '100px', borderRadius: '2rem', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem', position: 'relative' }}>
+            <div key={item.step} className="workflow-card" style={{ textAlign: 'center', padding: '1rem' }}>
+              <div className="workflow-icon" style={{ fontSize: '3rem', width: '100px', height: '100px', borderRadius: '2rem', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem', position: 'relative' }}>
                 {item.icon}
-                <span style={{ position: 'absolute', top: '-10px', right: '-10px', backgroundColor: 'var(--foreground)', color: 'white', width: '32px', height: '32px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 'bold' }}>{item.step}</span>
+                <span className="workflow-step" style={{ position: 'absolute', top: '-10px', right: '-10px', color: 'white', width: '32px', height: '32px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 'bold' }}>{item.step}</span>
               </div>
               <h3>{item.title}</h3>
               <p>{item.desc}</p>

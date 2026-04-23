@@ -1,31 +1,27 @@
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import ThemeSwitcher from './ThemeSwitcher.jsx'
 
 export default function Navbar() {
   return (
-    <nav className="glass" style={{
-      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000,
-      height: '70px', display: 'flex', alignItems: 'center',
-      backgroundColor: 'lightblue', color: '#0f172a',
-    }}>
-      <div className="container flex justify-between items-center">
-        <Link to="/" style={{ fontSize: '1.5rem', fontWeight: '800', color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <div style={{ width: '32px', height: '32px', backgroundColor: 'var(--primary)', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white' }}>+</div>
-          DoctorsIn
+    <nav className="navbar glass">
+      <div className="container navbar-inner">
+        <Link to="/" className="navbar-brand">
+          <div className="navbar-brand-icon" style={{ backgroundColor: 'var(--primary)' }}>+</div>
+          DoctorsInn
         </Link>
 
-        <div className="flex gap-8 items-center">
-          <Link to="/doctors" style={{ fontWeight: '500' }}>Find Doctors</Link>
-          <Link to="/doctors?q=hospital" style={{ fontWeight: '500' }}>Hospitals</Link>
-          <Link to="/doctors?q=lab" style={{ fontWeight: '500' }}>Lab Tests</Link>
-          <Link to="/contact" style={{ fontWeight: '500' }}>Contact</Link>
-          <Link to="/admin" style={{ fontWeight: 'bold', color: 'var(--primary)' }}>Admin</Link>
+        <div className="navbar-links">
+          <NavLink to="/doctors" className={({ isActive }) => `navbar-link ${isActive ? 'active' : ''}`}>Find Doctors</NavLink>
+          <Link to="/doctors?q=hospital" className="navbar-link">Hospitals</Link>
+          <Link to="/doctors?q=lab" className="navbar-link">Lab Tests</Link>
+          <NavLink to="/contact" className={({ isActive }) => `navbar-link ${isActive ? 'active' : ''}`}>Contact</NavLink>
+          <NavLink to="/admin" className={({ isActive }) => `navbar-link admin ${isActive ? 'active' : ''}`}>Admin</NavLink>
         </div>
 
-        <div className="flex gap-4 items-center">
+        <div className="navbar-actions">
           <ThemeSwitcher />
-          <a href="#" className="btn btn-outline">Login</a>
-          <a href="#" className="btn btn-primary" style={{ padding: '0.75rem 2rem' }}>Book Now</a>
+          <a href="#" className="btn btn-outline navbar-login">Login</a>
+          <a href="#" className="btn btn-primary navbar-cta">Book Now</a>
         </div>
       </div>
     </nav>

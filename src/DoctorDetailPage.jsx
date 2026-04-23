@@ -22,20 +22,21 @@ export default function DoctorDetailPage() {
   return (
     <main>
       <Navbar />
-      <div className="container" style={{ paddingTop: '120px', paddingBottom: '80px' }}>
+      <div className="container page-shell doctor-detail-shell">
         <Link to="/doctors" style={{ color: 'var(--primary)', textDecoration: 'none', marginBottom: '2rem', display: 'inline-block' }}>
           ← Back to Search
         </Link>
 
-        <div className="grid" style={{ gridTemplateColumns: 'repeat(12, 1fr)', gap: '3rem' }}>
+        <div className="grid doctor-detail-grid" style={{ gridTemplateColumns: 'repeat(12, 1fr)', gap: '3rem' }}>
           {/* Left Column */}
-          <div style={{ gridColumn: 'span 8' }}>
+          <div className="doctor-detail-main" style={{ gridColumn: 'span 8' }}>
             {/* Header */}
-            <div className="glass" style={{ padding: '3rem', borderRadius: 'var(--radius)', marginBottom: '2rem', backgroundColor: 'var(--surface)' }}>
-              <div className="flex gap-8 items-start">
+            <div className="glass doctor-profile-card" style={{ padding: '3rem', borderRadius: 'var(--radius)', marginBottom: '2rem', backgroundColor: 'var(--surface)' }}>
+              <div className="flex gap-8 items-start doctor-header-stack">
                 <img
                   src={doctor.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(doctor.name)}`}
                   alt={doctor.name}
+                  className="doctor-header-image"
                   style={{ width: '150px', height: '150px', borderRadius: '1.5rem', objectFit: 'cover', border: '5px solid var(--surface-low)' }}
                 />
                 <div style={{ flex: 1 }}>
@@ -45,13 +46,13 @@ export default function DoctorDetailPage() {
                       <p style={{ fontSize: '1.25rem', color: 'var(--primary)', fontWeight: '600' }}>{doctor.specialization}</p>
                     </div>
                     {doctor.verified && (
-                      <span style={{ backgroundColor: 'var(--success)', color: 'white', fontSize: '0.75rem', padding: '0.5rem 1rem', borderRadius: '2rem', fontWeight: 'bold' }}>
+                      <span className="doctor-verified-badge" style={{ backgroundColor: 'var(--success)', color: 'white', fontSize: '0.75rem', padding: '0.5rem 1rem', borderRadius: '2rem', fontWeight: 'bold' }}>
                         VERIFIED PROFILE
                       </span>
                     )}
                   </div>
 
-                  <div className="flex gap-6 mt-6">
+                  <div className="flex gap-6 mt-6 doctor-metrics">
                     <div>
                       <p style={{ fontSize: '0.75rem', color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Experience</p>
                       <p style={{ fontWeight: 'bold', fontSize: '1.125rem' }}>{doctor.experience}+ Years</p>
@@ -72,7 +73,7 @@ export default function DoctorDetailPage() {
             </div>
 
             {/* Bio */}
-            <div className="glass" style={{ padding: '2.5rem', borderRadius: 'var(--radius)', backgroundColor: 'var(--surface)', marginBottom: '2rem' }}>
+            <div className="glass doctor-info-card" style={{ padding: '2.5rem', borderRadius: 'var(--radius)', backgroundColor: 'var(--surface)', marginBottom: '2rem' }}>
               <h2 style={{ fontSize: '1.5rem', marginBottom: '1.5rem' }}>Professional Bio</h2>
               <p style={{ lineHeight: '1.8', color: 'var(--foreground)', opacity: 0.8 }}>
                 {doctor.name} is a highly experienced {doctor.specialization} with over {doctor.experience} years in the field.
@@ -99,7 +100,7 @@ export default function DoctorDetailPage() {
                   <h3 style={{ fontSize: '1.125rem', marginBottom: '1rem' }}>Specializations</h3>
                   <div className="flex gap-2 flex-wrap">
                     {[doctor.specialization, 'Diagnosis', 'Clinical Research', 'Patient Counseling'].map(spec => (
-                      <span key={spec} className="glass" style={{ padding: '0.5rem 1rem', borderRadius: '2rem', fontSize: '0.875rem' }}>{spec}</span>
+                      <span key={spec} className="glass doctor-chip" style={{ padding: '0.5rem 1rem', borderRadius: '2rem', fontSize: '0.875rem' }}>{spec}</span>
                     ))}
                   </div>
                 </div>
@@ -107,7 +108,7 @@ export default function DoctorDetailPage() {
             </div>
 
             {/* Reviews */}
-            <div className="glass" style={{ padding: '2.5rem', borderRadius: 'var(--radius)', backgroundColor: 'var(--surface)' }}>
+            <div className="glass doctor-reviews-card" style={{ padding: '2.5rem', borderRadius: 'var(--radius)', backgroundColor: 'var(--surface)' }}>
               <h2 style={{ fontSize: '1.5rem', marginBottom: '1.5rem' }}>Patient Reviews (12)</h2>
               <div className="flex flex-col gap-6">
                 {[
@@ -134,8 +135,8 @@ export default function DoctorDetailPage() {
           </div>
 
           {/* Right Column: Booking */}
-          <div style={{ gridColumn: 'span 4' }}>
-            <div className="glass" style={{ padding: '2rem', borderRadius: 'var(--radius)', position: 'sticky', top: '120px', backgroundColor: 'var(--surface)', borderBottom: '4px solid var(--primary)' }}>
+          <div className="doctor-detail-side" style={{ gridColumn: 'span 4' }}>
+            <div className="glass doctor-booking-card" style={{ padding: '2rem', borderRadius: 'var(--radius)', position: 'sticky', top: '120px', backgroundColor: 'var(--surface)' }}>
               <h2 style={{ fontSize: '1.5rem', marginBottom: '1.5rem' }}>Book Appointment</h2>
 
               <div style={{ marginBottom: '1.5rem' }}>
@@ -172,7 +173,7 @@ export default function DoctorDetailPage() {
               </p>
             </div>
 
-            <div className="glass" style={{ padding: '1.5rem', borderRadius: 'var(--radius)', marginTop: '1.5rem', textAlign: 'center' }}>
+            <div className="glass doctor-help-card" style={{ padding: '1.5rem', borderRadius: 'var(--radius)', marginTop: '1.5rem', textAlign: 'center' }}>
               <p style={{ fontSize: '0.875rem', fontWeight: 'bold' }}>Need help?</p>
               <p style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>Call our helpline for assistance with booking</p>
               <p style={{ fontSize: '1.125rem', color: 'var(--primary)', fontWeight: 'bold', marginTop: '0.5rem' }}>0800-DOCTOR</p>
